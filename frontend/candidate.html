@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Insights | AI-HR Screener</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <a href="index.html" class="logo">AI-HR Screener</a>
+            <span class="text-muted"> / Candidate Review</span>
+        </div>
+        <button class="btn btn-secondary" id="backToVacancy">Back to Vacancy</button>
+    </header>
+
+    <main id="mainContent" style="display: none;">
+        <div style="display: grid; grid-template-columns: 1fr 350px; gap: 2rem;">
+
+            <div class="insights-column">
+                <section class="card" style="margin-bottom: 2rem;">
+                    <div style="display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <h1 id="candidateName">Loading...</h1>
+                            <p id="candidateEmail" class="text-muted"></p>
+                        </div>
+                        <div id="statusBadgeContainer"></div>
+                    </div>
+                </section>
+
+                <section class="card" style="margin-bottom: 2rem;">
+                    <h3>AI Analysis Reasoning</h3>
+                    <p id="reasoningText" style="margin-top: 1rem; font-style: italic; color: var(--text-main);"></p>
+                </section>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <section class="card">
+                        <h4 style="color: var(--status-rejected);">Missing Skills</h4>
+                        <ul id="missingSkillsList" style="margin-top: 10px; padding-left: 20px;"></ul>
+                    </section>
+                    <section class="card">
+                        <h4 style="color: var(--status-pending);">Red Flags</h4>
+                        <ul id="redFlagsList" style="margin-top: 10px; padding-left: 20px;"></ul>
+                    </section>
+                </div>
+            </div>
+
+            <div class="decision-column">
+                <section class="card" style="text-align: center; margin-bottom: 1rem;">
+                    <h4>Overall Match</h4>
+                    <div id="bigScoreCircle" class="score-circle" style="width: 80px; height: 80px; font-size: 1.5rem; margin: 1rem auto;">0</div>
+                    <div style="display: flex; justify-content: space-around; margin-top: 1rem;">
+                        <div>
+                            <small class="text-muted">Technical</small>
+                            <div id="techScore" style="font-weight: bold;">--</div>
+                        </div>
+                        <div>
+                            <small class="text-muted">Soft Skills</small>
+                            <div id="softScore" style="font-weight: bold;">--</div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="card">
+                    <h4>Hiring Decision</h4>
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-top: 1rem;">
+                        <button id="shortlistBtn" class="btn btn-primary" style="background: var(--status-shortlisted);">Shortlist Candidate</button>
+                        <button id="rejectBtn" class="btn btn-secondary" style="color: var(--status-rejected); border-color: var(--status-rejected);">Reject Candidate</button>
+                    </div>
+                </section>
+
+                <section id="feedbackSection" class="card" style="margin-top: 1rem; display: none;">
+                    <h4>AI-Generated Rejection Email</h4>
+                    <div id="feedbackContent" style="background: #f1f5f9; padding: 10px; border-radius: 4px; font-size: 0.85rem; margin-top: 10px; white-space: pre-wrap;"></div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <div id="loadingPlaceholder" style="text-align: center; padding: 5rem;">
+        <h2>Loading candidate data...</h2>
+    </div>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/candidate.js"></script>
+</body>
+</html>

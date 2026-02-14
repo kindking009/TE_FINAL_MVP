@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vacancy Details | AI Resume Screener</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div>
+            <a href="index.html" class="logo">AI-HR Screener</a>
+            <span class="text-muted"> / Vacancy Details</span>
+        </div>
+        <button class="btn btn-secondary" onclick="window.location.href='index.html'">Back to Dashboard</button>
+    </header>
+
+    <main>
+        <section id="vacancyHeader" class="card" style="margin-bottom: 2rem;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start;">
+                <div>
+                    <h2 id="vacancyTitle">Loading vacancy...</h2>
+                    <p id="vacancyDesc" class="text-muted" style="margin-top: 0.5rem; max-width: 800px;"></p>
+                </div>
+                <div id="vacancyStatusBadge"></div>
+            </div>
+            <div id="vacancySkills" style="margin-top: 15px; display: flex; flex-wrap: wrap; gap: 8px;"></div>
+        </section>
+
+        <section class="action-bar card" style="margin-bottom: 2rem; border-left: 4px solid var(--primary);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;">
+                <div class="form-group" style="flex-grow: 1; margin-bottom: 0;">
+                    <label for="resumeUpload"><strong>Step 1:</strong> Upload Candidate Resumes (PDF)</label>
+                    <input type="file" id="resumeUpload" multiple accept=".pdf" style="margin-top: 8px;">
+                </div>
+
+                <div style="display: flex; gap: 10px;">
+                    <button id="uploadBtn" class="btn btn-secondary">Upload Files</button>
+
+                    <button id="importDemoBtn" class="btn btn-secondary">
+                        Import Applicants
+                    </button>
+
+                    <button id="analyzeBtn" class="btn btn-primary" disabled>
+                        <strong>Step 2:</strong> Analyze with AI
+                    </button>
+                </div>
+            </div>
+            <div id="uploadStatus" style="margin-top: 12px; font-size: 0.85rem; color: var(--text-muted);"></div>
+        </section>
+
+        <section class="card">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+                <h3>Candidate Pipeline</h3>
+                <small class="text-muted">Ranked by Match Score</small>
+            </div>
+
+            <div class="table-container">
+                <table id="candidateTable">
+                    <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Status</th>
+                        <th>AI Match Score</th>
+                        <th>Applied</th>
+                        <th style="text-align: right;">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody id="candidateList">
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 3rem; color: var(--text-muted);">
+                            No candidates found. Please upload resumes to begin screening.
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+</div>
+
+<script src="js/api.js"></script>
+<script src="js/vacancy.js"></script>
+</body>
+</html>

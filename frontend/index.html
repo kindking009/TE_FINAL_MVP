@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HR Dashboard | AI Resume Screener</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <a href="index.html" class="logo">AI-HR Screener</a>
+        <button class="btn btn-primary" id="openModalBtn">+ Create Vacancy</button>
+    </header>
+
+    <main>
+        <section class="vacancy-section">
+            <h2>Active Vacancies</h2>
+            <div id="vacancyList" class="vacancy-grid">
+                <p class="loading-text">Loading vacancies...</p>
+            </div>
+        </section>
+    </main>
+</div>
+
+<div id="vacancyModal" class="modal" style="display: none;">
+    <div class="modal-content card">
+        <h3>Create New Vacancy</h3>
+        <form id="createVacancyForm">
+            <div class="form-group">
+                <label for="title">Job Title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Senior Python Engineer" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Job Description</label>
+                <textarea id="description" name="description" rows="5" placeholder="Detailed requirements and responsibilities..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="required_skills">Required Skills (Optional)</label>
+                <input type="text" id="required_skills" name="required_skills" placeholder="e.g. Python, FastAPI, AWS">
+            </div>
+            <div class="form-actions">
+                <button type="button" class="btn btn-secondary" id="closeModalBtn">Cancel</button>
+                <button type="submit" class="btn btn-primary">Save Vacancy</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<div id="modalOverlay" class="modal-overlay" style="display: none;"></div>
+
+<script src="js/api.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
